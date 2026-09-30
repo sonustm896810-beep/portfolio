@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +14,10 @@
 </head>
 <body>
 
-  <!-- ================= Navigation Bar ================= -->
+  <!-- Reading Progress Bar -->
+  <div class="scroll-progress-bar"></div>
+
+  <!-- ================= Navigation Bar (No Theme Switcher) ================= -->
   <nav class="navbar">
     <div class="container nav-container">
       <a href="#" class="brand-logo">
@@ -30,11 +33,6 @@
       </ul>
 
       <div class="nav-actions">
-        <!-- Theme Toggle Button (Light/Dark Switcher) -->
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme" title="Switch Theme">
-          <i class="fas fa-moon" id="theme-icon"></i>
-        </button>
-
         <!-- Mobile Menu Toggle -->
         <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">
           <i class="fas fa-bars"></i>
@@ -43,7 +41,7 @@
     </div>
   </nav>
 
-  <!-- ================= Hero Section (Minimalist Option B) ================= -->
+  <!-- ================= Hero Section (Animated & Premium) ================= -->
   <section class="hero-section" id="hero">
     <div class="container hero-grid">
       <!-- Left Column: Content & Intro -->
@@ -53,7 +51,7 @@
         </div>
         
         <h1 class="hero-title">
-          Web Designer & <span class="text-stroke">Digital Strategist</span>
+          Web Designer & <span class="text-accent">Digital Strategist</span>
         </h1>
         
         <p class="hero-subtitle">
@@ -88,18 +86,25 @@
         </div>
       </div>
 
-      <!-- Right Column: Profile Photo (Adjusted Frame) -->
+      <!-- Right Column: Profile Photo with 3D Tilt & Floating Badges -->
       <div class="hero-image-wrapper">
+        <div class="floating-badge badge-top">
+          <i class="fas fa-certificate"></i> Verified Freelancer
+        </div>
+        
         <div class="hero-portrait-card">
           <img src="images/profile.jpg" alt="Sonu Kumar - Web Designer">
-          <div class="hero-portrait-tag">Sonu Kumar • Web Designer</div>
+        </div>
+
+        <div class="floating-badge badge-bottom">
+          <i class="fas fa-code"></i> Web Designer Pro
         </div>
       </div>
     </div>
   </section>
 
   <!-- ================= About Section ================= -->
-  <section class="section" id="about">
+  <section class="section reveal" id="about">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Overview</span>
@@ -117,7 +122,7 @@
         </div>
 
         <div>
-          <h4 style="margin-bottom: 1.2rem; font-size: 1rem; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.05em;">Core Competencies</h4>
+          <h4 style="margin-bottom: 1.2rem; font-size: 0.9rem; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.08em;">Core Competencies</h4>
           <div class="skills-wrap">
             <span class="skill-chip">Web Design</span>
             <span class="skill-chip">HTML5 / CSS3 / JS</span>
@@ -132,7 +137,7 @@
   </section>
 
   <!-- ================= Services Section ================= -->
-  <section class="section" id="services">
+  <section class="section reveal" id="services">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Services</span>
@@ -194,7 +199,7 @@
   </section>
 
   <!-- ================= Freelance Banner ================= -->
-  <section class="section" id="freelance">
+  <section class="section reveal" id="freelance">
     <div class="container">
       <div class="freelance-box">
         <h2 class="freelance-title">Available for Gigs & Custom Contracts</h2>
@@ -214,7 +219,7 @@
   </section>
 
   <!-- ================= Contact Section ================= -->
-  <section class="section" id="contact">
+  <section class="section reveal" id="contact">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Contact</span>
@@ -249,7 +254,7 @@
   <!-- ================= Footer ================= -->
   <footer class="footer">
     <div class="container">
-      <p>&copy; 2026 Sonu Kumar (Sonu Digital). Built with Option B Minimalist Light Mode.</p>
+      <p>&copy; 2026 Sonu Kumar (Sonu Digital). Built with Option B Minimalist Premium Design.</p>
     </div>
   </footer>
 

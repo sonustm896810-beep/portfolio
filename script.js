@@ -1,37 +1,61 @@
 /* ==========================================================================
-   PORTFOLIO INTERACTIVITY - SONU KUMAR (SONU DIGITAL)
-   Features: Theme Switcher, Mobile Navigation, Scroll Reveals
+   PORTFOLIO INTERACTIVITY & ANIMATIONS - SONU KUMAR
+   Features: Scroll Reveal, Progress Bar, 3D Card Tilt, Mobile Menu
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const themeToggleBtn = document.getElementById('theme-toggle');
-  const themeIcon = document.getElementById('theme-icon');
+  const progressBar = document.querySelector('.scroll-progress-bar');
   const menuToggleBtn = document.getElementById('menu-toggle');
   const navLinks = document.getElementById('nav-links');
+  const heroCard = document.querySelector('.hero-portrait-card');
 
-  // --- 1. Theme Switcher (Dark / Light) ---
-  const savedTheme = localStorage.getItem('theme') || 'dark';
-  applyTheme(savedTheme);
-
-  themeToggleBtn.addEventListener('click', () => {
-    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    applyTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
+  // --- 1. Top Reading Scroll Progress Bar ---
+  window.addEventListener('scroll', () => {
+    const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (totalHeight > 0) {
+      const progress = (window.scrollY / totalHeight) * 100;
+      if (progressBar) {
+        progressBar.style.width = `${progress}%`;
+      }
+    }
   });
 
-  function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    if (theme === 'light') {
-      themeIcon.className = 'fas fa-moon';
-      themeToggleBtn.setAttribute('title', 'Switch to Dark Mode');
-    } else {
-      themeIcon.className = 'fas fa-sun';
-      themeToggleBtn.setAttribute('title', 'Switch to Light Mode');
+  // --- 2. Scroll Reveal Intersection Observer ---
+  const revealElements = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // --- 3. 3D Tilt Effect on Hero Card ---
+  if (heroCard && window.innerWidth > 992) {
+    const heroWrapper = document.querySelector('.hero-image-wrapper');
+    if (heroWrapper) {
+      heroWrapper.addEventListener('mousemove', (e) => {
+        const rect = heroCard.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        const tiltX = (y / (rect.height / 2)) * -8;
+        const tiltY = (x / (rect.width / 2)) * 8;
+        heroCard.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+      });
+
+      heroWrapper.addEventListener('mouseleave', () => {
+        heroCard.style.transform = `rotateX(0deg) rotateY(0deg)`;
+      });
     }
   }
 
-  // --- 2. Mobile Navigation Toggle ---
+  // --- 4. Mobile Navigation Drawer Toggle ---
   if (menuToggleBtn && navLinks) {
     menuToggleBtn.addEventListener('click', () => {
       navLinks.classList.toggle('active');
@@ -42,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Close menu when clicking a link
+    // Close menu when clicking any nav link
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('active');
@@ -55,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 3. Smooth Scroll for Navigation ---
+  // --- 5. Smooth Scroll Behavior ---
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
